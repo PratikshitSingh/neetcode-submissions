@@ -1,0 +1,20 @@
+"""
+Definition of Interval:
+class Interval(object):
+    def __init__(self, start, end):
+        self.start = start
+        self.end = end
+"""
+
+class Solution:
+    def canAttendMeetings(self, intervals: List[Interval]) -> bool:
+        # sort by start time
+        intervals = sorted(intervals, key = lambda x: x.end)
+
+        for i in range(len(intervals)-1):
+            s1, e1 = intervals[i].start, intervals[i].end
+            s2, e2 = intervals[i+1].start, intervals[i+1].end
+
+            if e1 > s2:
+                return False
+        return True
